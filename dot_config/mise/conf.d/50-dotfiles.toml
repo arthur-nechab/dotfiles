@@ -26,8 +26,12 @@ run = """
 set -e
 main() {
   [ $# -eq 0 ] || { echo "update: no argument allowed, preview with: mise run -n update" >&2; exit 2; }
+  # ask the password now, not after update:tools; the cache lasts timestamp_timeout
+  if command -v apt-get >/dev/null || command -v yay >/dev/null; then sudo -v; fi
+  # system last: apt or pacman can restart NetworkManager and cut the downloads
+  tools_rc=0
+  "{{mise_bin}}" run update:tools || tools_rc=$?
   "{{mise_bin}}" run update:system
-  "{{mise_bin}}" run update:tools
   if command -v yay >/dev/null; then
     [ -d "/usr/lib/modules/$(uname -r)" ] || echo "update: reboot, the running kernel was upgraded"
     if command -v pacdiff >/dev/null; then pacdiff -o || true; fi
@@ -37,7 +41,11 @@ main() {
       out=$(fwupdmgr get-updates 2>&1) || rc=$?
       [ "$rc" -eq 2 ] || printf '%s\\n' "$out"
     fi
+  elif command -v apt-get >/dev/null; then
+    # new config versions apt kept aside, to merge by hand
+    sudo find /etc \\( -name '*.dpkg-dist' -o -name '*.ucf-dist' \\) || true
   fi
+  [ "$tools_rc" -eq 0 ] || { echo "update: update:tools failed, see above" >&2; exit 1; }
 }
 main
 """
@@ -49,13 +57,15 @@ run = """
 set -e
 main() {
   [ $# -eq 0 ] || { echo "update:system: no argument allowed" >&2; exit 2; }
+  # before apt or pacman, which can restart NetworkManager
+  if command -v flatpak >/dev/null; then flatpak update || echo "update: flatpak failed" >&2; fi
   if command -v yay >/dev/null; then
     yay -Pw || true # unread Arch news, an offline feed must not block the upgrade
     yay -Syu
   elif command -v apt-get >/dev/null; then
     sudo apt update --error-on=any # a failed repository exits 0 without it
     sudo apt full-upgrade
-    # answering no must not skip update:tools
+    # answering no must not fail the update
     sudo apt autoremove || echo "update: apt autoremove did not finish" >&2
   elif command -v brew >/dev/null; then
     brew update
@@ -69,7 +79,7 @@ main
 """
 
 [tasks."update:tools"]
-description = "Upgrade mise, its tools and rustup"
+description = "Upgrade mise, its tools, rustup and uv tools"
 dir = "~" # do not upgrade the tools of the current project
 run = """
 set -e
@@ -80,6 +90,7 @@ main() {
   # rustup-init installs here; without it, a mise shim with no rust version set wins and fails
   PATH="$HOME/.cargo/bin:$PATH"
   if command -v rustup >/dev/null; then rustup -q update --no-self-update; fi
+  if command -v uv >/dev/null; then uv tool upgrade --all; fi
 }
 main
 """
