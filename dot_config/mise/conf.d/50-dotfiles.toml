@@ -77,6 +77,8 @@ main() {
   [ $# -eq 0 ] || { echo "update:tools: no argument allowed" >&2; exit 2; }
   "$HOME/.local/bin/mise" self-update -y
   "$HOME/.local/bin/mise" upgrade
+  # rustup-init installs here; without it, a mise shim with no rust version set wins and fails
+  PATH="$HOME/.cargo/bin:$PATH"
   if command -v rustup >/dev/null; then rustup -q update --no-self-update; fi
 }
 main
