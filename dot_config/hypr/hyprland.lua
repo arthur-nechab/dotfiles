@@ -362,6 +362,12 @@ if sh.apps.slack then
 end
 hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd(sh.wallpaper))
 hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd(sh.ocr))
+-- toggle the layout between us and fr
+local qwerty = false
+hl.bind(mod .. " + F12", function()
+    qwerty = not qwerty
+    hl.config({ input = { kb_layout = qwerty and "us" or "fr" } })
+end)
 hl.bind(mod .. " + COLON", hl.dsp.exec_cmd(sh.emoji))
 hl.bind(mod .. " + EQUAL", hl.dsp.exec_cmd(sh.calc))
 hl.bind(mod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
