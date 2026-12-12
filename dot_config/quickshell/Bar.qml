@@ -30,6 +30,11 @@ PanelWindow {
     property int notifCount: 0
     // set by the wf-recorder probe, read by the shell
     property bool recording: false
+    // true while the keyboard layout is us (Super+F12 in hyprland.lua)
+    property bool qwerty: false
+    // read by the mic button here and by the secondary bar
+    readonly property bool micMuted: Pipewire.defaultAudioSource && Pipewire.defaultAudioSource.audio
+        ? Pipewire.defaultAudioSource.audio.muted : false
     property var usbDevices: []
 
     screen: Theme.mainScreen
@@ -280,6 +285,24 @@ PanelWindow {
         onTriggered: {
             probes.running = false;
             probes.running = true;
+        }
+    }
+
+    // one read at start, then the layout events; each keyboard reports its own
+    Process {
+        running: true
+        command: ["sh", "-c", "hyprctl devices -j | jq -r '[.keyboards[] | select(.main) | .active_keymap] | first'"]
+        stdout: StdioCollector {
+            onStreamFinished: bar.qwerty = this.text.indexOf("(US)") >= 0
+        }
+    }
+
+    Connections {
+        target: Hyprland
+
+        function onRawEvent(event) {
+            if (event.name === "activelayout")
+                bar.qwerty = event.data.endsWith(",English (US)");
         }
     }
 
@@ -694,7 +717,7 @@ PanelWindow {
 
         Btn {
             readonly property var src: Pipewire.defaultAudioSource
-            readonly property bool muted: src && src.audio ? src.audio.muted : false
+            readonly property bool muted: bar.micMuted
 
             label: muted ? "󰍭" : "󰍬"
             tip: (src ? (src.description || src.nickname || src.name) : "No input device") + (muted ? "  \u00b7  Muted" : "")
@@ -771,6 +794,12 @@ PanelWindow {
             fg: usbPopup.visible ? Theme.yellow : Theme.green
             visible: bar.usbDevices.length > 0
             onClicked: usbPopup.visible = !usbPopup.visible
+        }
+
+        Btn {
+            label: "\u{1f1fa}\u{1f1f8}"
+            size: 13
+            visible: bar.qwerty
         }
 
         Sep {}

@@ -7,6 +7,9 @@ PanelWindow {
 
     // bound to Notifications.dnd in shell.qml
     property bool dnd: false
+    // bound to Bar.qwerty and Bar.micMuted in shell.qml
+    property bool qwerty: false
+    property bool micMuted: false
 
     // kept apart from the window's own screen, whose change would loop back into visible
     readonly property var other: Quickshell.screens.find(s => s !== Theme.mainScreen) ?? null
@@ -22,9 +25,10 @@ PanelWindow {
         top: true
     }
 
+    // the last 7px of this screen stay black: keep the right pill clear of them
     margins {
         left: 8
-        right: 8
+        right: 15
         top: 4
         bottom: 4
     }
@@ -82,10 +86,25 @@ PanelWindow {
     Pill {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        visible: bar.dnd
 
         Label {
             anchors.verticalCenter: parent.verticalCenter
+            visible: bar.qwerty
+            text: "\u{1f1fa}\u{1f1f8}"
+            font.pixelSize: 13
+        }
+
+        Label {
+            anchors.verticalCenter: parent.verticalCenter
+            text: bar.micMuted ? "󰍭" : "󰍬"
+            color: bar.micMuted ? Theme.red : Theme.orange
+            font.pixelSize: 15
+            font.bold: true
+        }
+
+        Label {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: bar.dnd
             text: "\u{f009b}"
             color: Theme.gray
             font.pixelSize: 15

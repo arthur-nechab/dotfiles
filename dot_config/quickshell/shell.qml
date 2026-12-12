@@ -80,6 +80,8 @@ ShellRoot {
 
     SecondaryBar {
         dnd: notifications.dnd
+        qwerty: bar.qwerty
+        micMuted: bar.micMuted
     }
     Launcher {}
     Clipboard { id: clipboard }
