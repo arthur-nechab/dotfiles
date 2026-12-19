@@ -144,9 +144,9 @@ def apply_ghostty(theme):
     bg = re.search(r"^background\s*=\s*(#[0-9a-fA-F]{6})", text, re.M)
     for key in ["foreground"] + [f"palette = {i}" for i in range(1, 16)]:
         m = bg and re.search(rf"^{key}\s*=\s*(#[0-9a-fA-F]{{6}})", text, re.M)
-        # 0.9 is background-opacity in ghostty/config; this also keeps every colour
+        # 0.85 is background-opacity in ghostty/config; this also keeps every colour
         # above minimum-contrast, which would otherwise turn it white
-        if m and (new := legible(m[1], bg[1], 0.9)) != m[1]:
+        if m and (new := legible(m[1], bg[1], 0.85)) != m[1]:
             lines.append(f"{key}={new}")
     out.write_text("\n".join(lines) + "\n")
     # ghostty 1.3 only reloads through its keybind; without single-instance every
