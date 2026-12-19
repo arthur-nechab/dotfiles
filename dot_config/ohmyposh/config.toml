@@ -89,7 +89,7 @@ foreground_templates = [
   "{{if eq .Code 0}}darkGray{{end}}",
 ]
 background = 'transparent'
-template = '{{ if gt .Code 0 }}✗{{ else }}❯{{ end }}'
+template = '{{ if gt .Code 0 }}✗ {{ .Code }}{{ else }}❯{{ end }}'
 
 [blocks.segments.options]
 always_enabled = true
@@ -100,9 +100,17 @@ foreground_templates = [
   "{{if eq .Code 0}}darkGray{{end}}",
 ]
 background = 'transparent'
-template = '❯ '
+template = '{{ if .Interrupted }}<red>^C </>{{ end }}❯ '
 
 [secondary_prompt]
 foreground = 'darkGray'
 background = 'transparent'
 template = '❯❯ '
+
+[[tooltips]]
+type = 'kubectl'
+tips = ['kubectl', 'k', 'kubecolor', 'helm', 'k9s']
+style = 'plain'
+foreground = 'cyan'
+background = 'transparent'
+template = '󱃾 {{ .Context }}{{ if .Namespace }} :: {{ .Namespace }}{{ end }}'
