@@ -1,0 +1,8 @@
+schema_version = 1
+
+[browser]
+terminal_command = "ghostty"
+typing_mode = "filter"
+operations_button = "busy"
+remember_folder_views = true
+reduce_animations = true

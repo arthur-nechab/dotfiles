@@ -216,6 +216,7 @@ local shells = {
             obsidian = "flatpak run md.obsidian.Obsidian",
             slack    = "flatpak run com.slack.Slack",
             zed      = "zed",
+            files    = "dev.noctalia.luciole luciole",
         },
     },
     -- quickshell owns everything the desktop draws: bar, notifications, launcher
@@ -266,6 +267,7 @@ local shells = {
             discord  = "discord",
             obsidian = "obsidian",
             zed      = "zeditor",
+            files    = "org.gnome.Nautilus nautilus",
         },
     },
 }
@@ -353,7 +355,7 @@ hl.bind(mod .. " + Space", hl.dsp.exec_cmd(sh.launcher))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd([[sh -c 'gtk-launch "$(xdg-settings get default-web-browser)"']]))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd(focus .. "discord " .. sh.apps.discord))
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd(sh.bluetooth))
-hl.bind(mod .. " + E", hl.dsp.exec_cmd(focus .. "org.gnome.Nautilus nautilus"))
+hl.bind(mod .. " + E", hl.dsp.exec_cmd(focus .. sh.apps.files))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd(terminal .. " -e yazi"))
 hl.bind(mod .. " + Z", hl.dsp.exec_cmd(focus .. "dev.zed.Zed " .. sh.apps.zed))
 hl.bind(mod .. " + O", hl.dsp.exec_cmd(focus .. "obsidian " .. sh.apps.obsidian))

@@ -41,7 +41,6 @@ Library/
 
 {{- if eq .system.shell "noctalia" }}
 .config/quickshell/
-.config/xdg-desktop-portal/
 .config/scripts/nightlight
 .config/scripts/record
 .config/scripts/theme-from-wallpaper

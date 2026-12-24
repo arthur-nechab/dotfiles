@@ -1,4 +1,8 @@
 [preferred]
 default = hyprland;gtk
+{{- if eq .system.shell "quickshell" }}
 # accent colour for gtk4 apps; the gtk backend has no accent-color key
 org.freedesktop.impl.portal.Settings = gnome
+{{- else }}
+org.freedesktop.impl.portal.FileChooser = luciole;gtk
+{{- end }}
