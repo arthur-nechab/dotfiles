@@ -40,6 +40,7 @@ Library/
 
 {{- if eq .system.shell "noctalia" }}
 .config/quickshell/
+.config/scripts/claude-usage
 .config/scripts/nightlight
 .config/scripts/record
 .config/scripts/theme-from-wallpaper
