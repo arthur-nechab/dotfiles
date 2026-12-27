@@ -21,7 +21,7 @@ shortcuts = [
     { type = "bluetooth" },
     { type = "local/bt-audio:tile" },
     { type = "caffeine" },
-    { type = "notification" },
+    { type = "nightlight" },
     { type = "power_profile" },
 ]
 
@@ -31,6 +31,7 @@ show_week_numbers = true
 
 [notification]
 follow_focused_output = true
+layer = "top"
 
 [idle]
 pre_action_fade_seconds = 0
@@ -141,6 +142,11 @@ widget_order = [ {{ range $i, $o := $outputs }}{{ if $i }}, {{ end }}"lockscreen
         show_weather = false
 {{ end }}[nightlight]
 enabled = true
+
+[brightness]
+enable_scheduled_brightness = true
+scheduled_day_brightness = 0.8
+scheduled_night_brightness = 0.4
 
 [plugins]
 enabled = [ "noctalia/screen_recorder", "local/bt-audio", "local/vpn-status" ]
