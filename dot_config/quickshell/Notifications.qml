@@ -143,7 +143,7 @@ Scope {
                             : (modelData.expireTimeout > 0 ? modelData.expireTimeout : 5000)
                         // reading time: the countdown restarts once the pointer leaves
                         running: !popArea.containsMouse
-                        onTriggered: root.drop(modelData.id)
+                        onTriggered: modelData.transient ? modelData.expire() : root.drop(modelData.id)
                     }
 
                     MouseArea {

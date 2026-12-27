@@ -12,4 +12,5 @@
 .config/scripts/launch-hyprpaper
 .config/scripts/mic-status
 .config/scripts/powermenu
+.config/scripts/shot-edit
 .config/scripts/wallpaper-picker

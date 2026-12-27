@@ -2,3 +2,4 @@
 save_dir=$HOME/Pictures/Screenshots
 paint_mode=rectangle
 early_exit=true
+show_panel=true
