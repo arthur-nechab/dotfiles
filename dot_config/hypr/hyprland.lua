@@ -218,7 +218,8 @@ local shells = {
             obsidian = "flatpak run md.obsidian.Obsidian",
             slack    = "flatpak run com.slack.Slack",
             zed      = "zed",
-            files    = "dev.noctalia.luciole luciole",
+            -- anchored: the file picker is dev.noctalia.luciole-chooser
+            files    = "^dev.noctalia.luciole$ luciole",
         },
     },
     -- quickshell owns everything the desktop draws: bar, notifications, launcher
