@@ -11,6 +11,7 @@ Library/
 .config/fastfetch/
 .config/gtk-3.0/
 .config/gtk-4.0/
+.config/luciole/
 .config/nvim/
 .config/scripts/
 .config/swappy/
