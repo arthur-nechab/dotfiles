@@ -23,3 +23,5 @@ export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/gcr/ssh"
 {{- else if ne .chezmoi.os "darwin" }}
 export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"
 {{- end }}
+# terminal fallback
+[[ $TERM == xterm-ghostty && -z $TERMINFO ]] && export TERM=xterm-256color
