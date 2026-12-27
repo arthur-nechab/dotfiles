@@ -154,6 +154,8 @@ end
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT",        "auto")
 hl.env("STEAM_ENABLE_WAYLAND_CEF",  "1")
+-- gtk4 sets no blur region, so hyprland would draw no blur behind ghostty
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 
 if nvidia then
     hl.env("LIBVA_DRIVER_NAME",          "nvidia")
