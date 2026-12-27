@@ -34,6 +34,7 @@ Library/
 .config/lazygit/config.yml
 .config/yazi/theme.toml
 .config/ghostty/themes/dynamic
+.config/luciole/colors.toml
 .config/qt6ct/
 .config/scripts/bt-audio-fix
 {{- end }}
