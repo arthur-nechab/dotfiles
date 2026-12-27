@@ -3,6 +3,22 @@ schema_version = 1
 [browser]
 terminal_command = "ghostty"
 typing_mode = "filter"
+single_click_location_edit = true
+drop_action = "move"
+show_sidebar_button = false
+show_parent_button = false
+show_sort_button = false
+show_new_folder_button = false
 operations_button = "busy"
 remember_folder_views = true
 reduce_animations = true
+background_opacity = 0.9
+always_show_status_bar = true
+show_recent = false
+show_network = false
+show_type_column = false
+preview_width = 280
+date_format = "friendly"
+
+chooser_sort_by = "modified"
+chooser_sort_descending = true
